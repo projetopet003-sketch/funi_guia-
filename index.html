@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo DEUSAFIT | Acceso Gratuito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: white; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        /* Efeitos Neon */
+        .neon-text { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88; }
+        .neon-box { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; }
+        
+        /* Background da Página */
+        .glitch-bg {
+            background-image: url('erro.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(0,0,0,0.85);
+        }
+
+        /* Animação do Pop-up */
+        .scale-up-center { animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both; }
+        @keyframes scale-up-center { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Botão Tóxico (PopUp) */
+        .btn-toxic {
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            color: black;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+        }
+        .btn-toxic:hover { box-shadow: 0 0 40px rgba(0, 255, 136, 0.8); transform: scale(1.02); }
+
+        /* Card PWA (Objeção) */
+        .pwa-card {
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px dashed #00ff88;
+            border-radius: 8px;
+        }
+
+        /* ALERTA DE ZAP */
+        .whatsapp-alert {
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid #ffff00;
+            color: #ffff00;
+            padding: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+            border-radius: 4px;
+            animation: pulse-yellow 2s infinite;
+        }
+        @keyframes pulse-yellow { 50% { opacity: 0.7; } }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <div id="offerPopup" class="fixed inset-0 bg-black/95 z-[60] hidden flex items-center justify-center px-4 backdrop-blur-sm">
+        <div class="bg-[#0a0a0a] max-w-md w-full p-5 rounded-2xl neon-box text-center relative scale-up-center border border-[#00ff88]/50 overflow-hidden">
+            <button onclick="closePopup()" class="absolute top-3 right-3 text-gray-500 hover:text-white text-xl z-20">✕</button>
+
+            <div class="bg-gray-800 p-3 rounded mb-4 border border-gray-600">
+                <p class="text-xs text-gray-300">✅ <strong>¡REGISTRO EXITOSO!</strong><br>Tu guía gratuita fue enviada a tu WhatsApp.</p>
+            </div>
+
+            <div class="inline-block bg-gradient-to-r from-orange-600 to-red-600 text-white text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest animate-pulse shadow-lg mb-4">
+                🔥 MIENTRAS LLEGA, MIRA ESTO:
+            </div>
+            
+            <h2 class="text-xl md:text-2xl font-black text-white leading-tight uppercase mb-2">
+                TU CUERPO NECESITA <br><span class="text-[#00ff88] neon-text">UN SISTEMA COMPLETO.</span>
+            </h2>
+            
+            <p class="text-gray-400 text-xs mb-4 px-2 leading-relaxed">
+                El PDF gratuito es bueno, pero la <strong>Inteligencia Artificial</strong> te dará resultados 10x más rápido.
+            </p>
+
+            <div class="relative w-full h-36 rounded-xl overflow-hidden border border-[#333] mb-4 shadow-2xl group">
+                <img src="hero_tech.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-center pb-2">
+                     <span class="orbitron text-xs text-[#00ff88] tracking-widest">SYSTEM V2.0 ACTIVATED</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-900/50 p-3 rounded-lg mb-5 border border-gray-800 flex justify-between items-center px-6">
+                <div class="flex flex-col text-left">
+                    <span class="text-gray-500 text-xs line-through">$97.00</span>
+                    <span class="text-[#00ff88] text-[10px] uppercase font-bold tracking-wider">Descuento 80%</span>
+                </div>
+                <div class="text-[#00ff88] font-black text-4xl neon-text orbitron">$19.00</div>
+            </div>
+
+            <a href="https://pay.hotmart.com/S103320784C?off=custom&checkoutMode=10" target="_blank"
+               class="block w-full btn-toxic text-black font-black text-lg py-4 rounded-xl shadow-lg transform active:scale-95 transition-all uppercase tracking-wide no-underline">
+                QUIERO EL SISTEMA COMPLETO >
+            </a>
+            
+            <button onclick="closePopup()" class="block w-full text-center text-gray-600 text-[10px] mt-4 hover:text-white transition-colors underline">
+                No, prefiero esperar el mensaje de WhatsApp.
+            </button>
+        </div>
+    </div>
+
+    <section class="relative min-h-screen flex items-center justify-center glitch-bg px-4 py-10">
+        <div class="max-w-lg w-full bg-black/90 border border-gray-800 p-6 rounded-2xl shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            
+            <div class="text-center mb-6 mt-2">
+                <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-widest">⚠️ Error de Sistema</span>
+                <h1 class="text-3xl md:text-4xl font-black mt-4 leading-tight">
+                    DEJA DE COLECCIONAR <span class="text-red-500 neon-text">RUTINAS DE TIKTOK.</span>
+                </h1>
+                <p class="text-gray-300 mt-4 text-sm md:text-base leading-relaxed">
+                    Tienes 100 videos guardados y <strong>0% de resultados</strong>. <br>
+                    Necesitas <strong>INGENIERÍA BIOMECÁNICA</strong>.
+                </p>
+            </div>
+
+            <div class="mb-4 rounded-lg overflow-hidden border border-gray-700 shadow-xl">
+                <img src="trampa.jpg" alt="La Trampa del Gratis" class="w-full h-auto opacity-90">
+            </div>
+
+            <div class="mb-6 bg-[#0a0a0a] p-3 rounded-lg border border-gray-800">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-2 h-2 rounded-full bg-[#00ff88]"></div>
+                    <p class="text-[10px] text-[#00ff88] uppercase tracking-widest font-bold">Resultados Reales (No Genética):</p>
+                </div>
+                <div class="rounded overflow-hidden">
+                    <img src="antes_depois.png" alt="Antes y Después" class="w-full opacity-90">
+                </div>
+            </div>
+
+            <form id="accessForm" class="space-y-4">
+                
+                <div class="whatsapp-alert">
+                    ⚠️ IMPORTANTE: Digita tu número CORRECTO. <br>El enlace de acceso llegará a tu WhatsApp.
+                </div>
+
+                <div>
+                    <div class="flex gap-2">
+                        <select name="ddi" id="ddiSelect" class="w-1/3 bg-gray-900 text-white border border-gray-700 rounded p-4 focus:outline-none focus:border-[#00ff88] appearance-none text-center">
+                            <option value="+52">🇲🇽 +52</option>
+                            <option value="+57">🇨🇴 +57</option>
+                            <option value="+54">🇦🇷 +54</option>
+                            <option value="+56">🇨🇱 +56</option>
+                            <option value="+51">🇵🇪 +51</option>
+                            <option value="+593">🇪🇨 +593</option>
+                            <option value="+1">🇺🇸 +1</option>
+                            <option value="+34">🇪🇸 +34</option>
+                            <option value="+">🌐 Otro</option>
+                        </select>
+                        <input type="tel" name="phone" id="phoneInput" placeholder="Número de WhatsApp" required 
+                            class="w-2/3 bg-gray-900 text-white border border-gray-700 rounded p-4 focus:outline-none focus:border-[#00ff88] transition-all">
+                    </div>
+                    <p id="errorMsg" class="hidden text-red-500 text-xs font-bold mt-2 animate-pulse">⚠️ ¡Número inválido!</p>
+                </div>
+
+                <button type="submit" id="submitBtn"
+                    class="w-full bg-[#00ff88] hover:bg-[#00cc6a] text-black font-black text-lg py-4 rounded shadow-[0_0_15px_rgba(0,255,136,0.5)] transform active:scale-95 transition-all uppercase tracking-wide">
+                    RECIBIR ACCESO (WHATSAPP)
+                </button>
+            </form>
+
+            <div class="mt-6 pwa-card p-4 text-center">
+                <div class="flex justify-center items-center gap-4 text-2xl mb-2">
+                    <span>📱</span><span>☁️</span><span>⚡</span>
+                </div>
+                <h4 class="text-[#00ff88] text-[10px] font-bold uppercase tracking-widest mb-1">Tecnología Cloud PWA</h4>
+                <p class="text-gray-400 text-[10px]">
+                    <strong>🚫 No ocupa memoria:</strong> El sistema rueda en la nube. <br>
+                    Compatible con iPhone, Android y Tablets antiguas.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="bg-black py-12 px-4 border-t border-gray-900">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-xl font-bold text-white mb-6 uppercase tracking-widest">Lo que descubrirás:</h2>
+            
+            <div class="max-w-sm mx-auto mb-8 rounded-lg overflow-hidden border border-gray-800 shadow-[0_0_15px_rgba(0,255,136,0.1)]">
+                 <img src="matematica.png" alt="La Matemática del Cuerpo" class="w-full">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800">
+                    <h3 class="text-[#00ff88] font-black text-sm">01. INGENIERÍA</h3>
+                    <p class="text-gray-400 text-xs mt-1">La verdad matemática sobre la "RUTINA PERFECTA".</p>
+                </div>
+                <div class="bg-gray-900/50 p-4 rounded-xl border border-gray-800">
+                    <h3 class="text-[#00ff88] font-black text-sm">02. PWA SYSTEM</h3>
+                    <p class="text-gray-400 text-xs mt-1">Cómo usar la IA sin descargar apps pesadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzviS4Ud4SRQD46bz0f6d8NojNLz1mK-hjneXU_pARsCxP1piHM4ft4f1Fmkw6S3Z4M/exec';
+        function closePopup() { document.getElementById('offerPopup').classList.add('hidden'); }
+        document.getElementById('phoneInput').addEventListener('input', function (e) { this.value = this.value.replace(/[^0-9]/g, ''); });
+        
+        document.getElementById('accessForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            const form = e.target;
+            const ddi = form.querySelector('select[name="ddi"]').value;
+            const phoneInput = form.querySelector('input[name="phone"]');
+            let phoneVal = phoneInput.value.replace(/\D/g, '');
+
+            if (phoneVal.length < 8) { errorMsg.classList.remove('hidden'); phoneInput.focus(); return; }
+            if (ddi === "+52" && phoneVal.length < 10) { errorMsg.classList.remove('hidden'); phoneInput.focus(); return; }
+            errorMsg.classList.add('hidden');
+
+            const originalText = btn.innerText;
+            btn.innerText = "ENVIANDO..."; 
+            
+            const whatsappVal = ddi + phoneVal;
+            const formData = new FormData();
+            formData.append('nome', 'Lead Latam (Só Zap)'); 
+            formData.append('whatsapp', whatsappVal);
+
+            // ENVIA PARA PLANILHA
+            fetch(SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+            .then(() => {
+                btn.innerText = "¡ENVIADO!";
+                
+                // ABRE POP-UP DE VENDA IMEDIATAMENTE (SEM DOWNLOAD)
+                setTimeout(() => { 
+                    document.getElementById('offerPopup').classList.remove('hidden'); 
+                    form.reset();
+                    btn.innerText = originalText;
+                }, 1000);
+            })
+            .catch(() => {
+                // FALLBACK EM CASO DE ERRO
+                document.getElementById('offerPopup').classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
